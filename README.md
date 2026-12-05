@@ -496,6 +496,13 @@ Built as spec'd in the Build Queue (item 1), after Jon said "build 1". Jon, seei
 
 **Verification:** `tests/test_progress.js` passes (25 of 25, including the two new checks); the quick check (version check, smoke, startup race) passes; screenshots of the card in night and day mode at phone size show the larger plane centered in the arc with clear room around it. Not tested: a real phone.
 
+### Build Log 34 (completed): cache-busting write-up for reuse in other projects
+Docs only; no app file changed, so there is no version bump (the `?v=` numbers stay at 90). Jon asked whether the app has a cache buster (it does: Build Log 21 and the service worker, Build Log 8) and then asked for the logic and code written up so it can be used in another session.
+- [x] New `docs/CACHE-BUSTING.md`: the problem; layer 1 (a `?v=` number on every local file reference in `index.html`, changed on all of them every build); layer 2 (the network-first service worker with `cache: 'no-cache'`, offline fallback, pruning of older saved copies, first-visit save); a new `bump-version.js` helper (written for this document; `--init`, bump, set a number, `--check`); the exact `sw.js` and `js/register-sw.js` from this repo; the rule to copy into another project's instructions file; a test checklist; limits (`index.html` itself is not numbered, files loaded by CSS or the manifest are not numbered, https only, Safari untested); and a one-paragraph prompt for a new session.
+- [x] This repo does not use `bump-version.js` itself (builds here change the numbers with a one-line `sed`); it is only in the document. If wanted later it could be added to the repo as a tool.
+
+**Verification:** the helper script was run on a copy of this repo's `index.html` (26 references: `--check` passes at 90, a bump takes all to 91, setting 7 works, and a comparison shows only the numbers changed) and on a small plain page (`--init` numbered the 5 local references and left a full Google Fonts URL, a link to another page and a reference with its own `?x=1` alone; a bump and `--check` pass). `sw.js` and `js/register-sw.js` in the document are copied from the files at v90. Not tested: using the document in another project.
+
 ## Build Queue
 
 Fully specified work that is waiting for a go-ahead. Items leave this list in the same commit that builds them.
